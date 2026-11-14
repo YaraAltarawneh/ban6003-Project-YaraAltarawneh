@@ -1,0 +1,39 @@
+column_name,data_type,description,source,transformation_or_derivation,notes_or_concerns
+movieId,Int64,Unique movie identifier,Movies,Retained or standardized from source,
+tmdbId,Int64,TMDB movie identifier,Movies,Retained or standardized from source,
+imdb_id,str,IMDb movie identifier,Movies,Retained or standardized from source,
+title,string,Movie title,Movies,Retained or standardized from source,
+original_title,string,Original movie title,Movies,Retained or standardized from source,
+original_language,string,Original language code,Movies,Trimmed and converted to lowercase,
+release_date,datetime64[us],Movie release date,Movies,Converted to datetime,
+runtime,float64,Original runtime in minutes,Movies,Retained or standardized from source,
+budget,int64,Original production budget,Movies,Retained or standardized from source,
+revenue,float64,Original reported revenue,Movies,Retained or standardized from source,
+popularity,float64,TMDB popularity; primary attention measure,Movies,Retained or standardized from source,TMDB-specific measure; not interchangeable with rating count
+vote_average,float64,Average TMDB rating,Movies,Retained or standardized from source,
+vote_count,float64,Number of TMDB votes,Movies,Retained or standardized from source,
+genres,str,Original genre information,Movies,Retained or standardized from source,
+production_companies,str,Production company information,Movies,Retained or standardized from source,
+production_countries,str,Production country information,Movies,Retained or standardized from source,
+adult,bool,Adult-content indicator,Movies,Retained or standardized from source,
+status,string,Movie release status,Movies,Retained or standardized from source,
+genres_list,string,Movie genres separated by pipes,Movies,Retained or standardized from source,
+primary_genre,string,Primary movie genre,Movies,Retained or standardized from source,
+release_year,int64,Year of movie release,Movies,Retained or standardized from source,
+budget_clean,float64,Positive production budget,Derived,Nonpositive budgets replaced with missing,Many movies have unavailable budgets
+revenue_clean,float64,Positive reported revenue,Derived,Nonpositive revenues replaced with missing,Many movies have unavailable revenues
+runtime_clean,float64,Positive runtime in minutes,Derived,Nonpositive runtimes replaced with missing,
+runtime_over_300min,bool,Runtime exceeds 300 minutes,Derived,Flagged runtime > 300 minutes,Long runtimes require investigation
+user_rating_mean,float64,Average MovieLens user rating,Aggregated Ratings,Mean rating grouped by movieId,Missing for unrated movies
+user_rating_count,Int64,Number of MovieLens ratings,Aggregated Ratings,Count of ratings grouped by movieId,Zero indicates no MovieLens ratings
+user_rating_std,float64,Standard deviation of MovieLens ratings,Aggregated Ratings,Rating standard deviation by movieId,Undefined for movies with fewer than two ratings
+unique_users,float64,Number of distinct rating users,Aggregated Ratings,Distinct userId count by movieId,Individual userIds remain pseudonymous
+first_rating_date,datetime64[us],Earliest recorded rating date,Aggregated Ratings,Minimum rating date by movieId,
+last_rating_date,datetime64[us],Latest recorded rating date,Aggregated Ratings,Maximum rating date by movieId,
+director,string,Movie director,Credits,Retained or standardized from source,
+top_cast,string,Main cast members,Credits,Retained or standardized from source,
+keywords_list,string,Movie descriptive keywords,Keywords,Retained or standardized from source,Missing for some movies
+has_user_ratings,boolean,Whether a movie has MovieLens ratings,Derived,user_rating_count > 0,
+rating_target_eligible,boolean,Whether a movie has at least 20 ratings,Derived,user_rating_count >= 20,
+has_revenue,bool,Whether positive revenue is reported,Derived,Positive cleaned revenue is available,
+high_user_rating,Int64,Mean rating >= 3.75 for eligible movies,Derived,Mean >= 3.75 if rating count >= 20,Undefined for movies with fewer than 20 ratings

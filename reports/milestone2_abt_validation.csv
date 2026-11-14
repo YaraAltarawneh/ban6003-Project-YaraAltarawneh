@@ -1,0 +1,9 @@
+Check,Count
+Original movies,9082
+Final ABT rows,9082
+Unique movieId values,9082
+Duplicate movieId values,0
+Missing movieId values,0
+Movies with ratings,9025
+Movies without ratings,57
+Movies with at least 20 ratings,1300

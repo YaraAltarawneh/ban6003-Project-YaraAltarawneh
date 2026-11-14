@@ -1,0 +1,3 @@
+Group,Number of Movies,Pearson Correlation
+All rated movies,9025,-0.003775555494936671
+Movies with at least 20 ratings,1300,0.14369498997544158

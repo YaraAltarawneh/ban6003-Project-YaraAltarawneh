@@ -1,0 +1,16 @@
+Column,Missing Count,Missing Percentage
+high_user_rating,7782,85.69
+budget_clean,4443,48.92
+revenue_clean,4322,47.59
+user_rating_std,3099,34.12
+keywords_list,761,8.38
+top_cast,90,0.99
+user_rating_mean,57,0.63
+unique_users,57,0.63
+first_rating_date,57,0.63
+last_rating_date,57,0.63
+genres_list,35,0.39
+primary_genre,35,0.39
+director,24,0.26
+runtime_clean,20,0.22
+status,2,0.02
